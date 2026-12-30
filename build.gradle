@@ -24,12 +24,12 @@ allprojects {
         android {
             buildToolsVersion "37.0.0"
             compileSdk {
-                version = release(36) {
-                    minorApiLevel = 0
+                version = release(37) {
+                    minorApiLevel = 2
                 }
             }
             defaultConfig {
-                minSdk = 21
+                minSdk = 26
                 targetSdk = 27
                 vectorDrawables.useSupportLibrary = true
             }
@@ -263,7 +263,7 @@ android {
 
         withQuickstep {
             dimension "recents"
-            minSdk = 21
+            minSdk = 26
         }
 
         github {
