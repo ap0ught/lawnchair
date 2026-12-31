@@ -185,8 +185,8 @@ public class WallpaperOffsetInterpolator extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        mWallpaperIsLiveWallpaper =
-                WallpaperManager.getInstance(mWorkspace.getContext()).getWallpaperInfo() != null;
+        mWallpaperIsLiveWallpaper = Utilities.hasWallpaperService()
+                && WallpaperManager.getInstance(mWorkspace.getContext()).getWallpaperInfo() != null;
         BlurWallpaperProvider.Companion.getInstance(context).updateAsync();
         updateOffset();
     }
@@ -254,7 +254,9 @@ public class WallpaperOffsetInterpolator extends BroadcastReceiver {
                         setOffsetSafely(token);
                         // Force the wallpaper offset steps to be set again, because another app
                         // might have changed them
-                        mWM.setWallpaperOffsetSteps(mOffsetX, 1.0f);
+                        if (Utilities.hasWallpaperService()) {
+                            mWM.setWallpaperOffsetSteps(mOffsetX, 1.0f);
+                        }
                     }
                     if (mAnimating) {
                         // If we are animating, keep updating the offset
@@ -265,7 +267,9 @@ public class WallpaperOffsetInterpolator extends BroadcastReceiver {
                 case MSG_SET_NUM_PARALLAX: {
                     // Set wallpaper offset steps (1 / (number of screens - 1))
                     mOffsetX = 1.0f / (msg.arg1 - 1);
-                    mWM.setWallpaperOffsetSteps(mOffsetX, 1.0f);
+                    if (Utilities.hasWallpaperService()) {
+                        mWM.setWallpaperOffsetSteps(mOffsetX, 1.0f);
+                    }
                     return;
                 }
                 case MSG_JUMP_TO_FINAL: {
@@ -281,7 +285,9 @@ public class WallpaperOffsetInterpolator extends BroadcastReceiver {
 
         private void setOffsetSafely(IBinder token) {
             try {
-                mWM.setWallpaperOffsets(token, mCurrentOffset, 0.5f);
+                if (Utilities.hasWallpaperService()) {
+                    mWM.setWallpaperOffsets(token, mCurrentOffset, 0.5f);
+                }
                 BlurWallpaperProvider.Companion.getInstance(mContext)
                         .setWallpaperOffset(mCurrentOffset);
             } catch (IllegalArgumentException e) {

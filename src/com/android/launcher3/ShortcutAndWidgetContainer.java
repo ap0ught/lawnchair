@@ -192,10 +192,12 @@ public class ShortcutAndWidgetContainer extends ViewGroup implements LawnchairPr
 
                     final int[] cellXY = mTmpCellXY;
                     getLocationOnScreen(cellXY);
-                    mWallpaperManager.sendWallpaperCommand(getWindowToken(),
-                            WallpaperManager.COMMAND_DROP,
-                            cellXY[0] + childLeft + lp.width / 2,
-                            cellXY[1] + childTop + lp.height / 2, 0, null);
+                    if (Utilities.hasWallpaperService()) {
+                        mWallpaperManager.sendWallpaperCommand(getWindowToken(),
+                                WallpaperManager.COMMAND_DROP,
+                                cellXY[0] + childLeft + lp.width / 2,
+                                cellXY[1] + childTop + lp.height / 2, 0, null);
+                    }
                 }
             }
         }

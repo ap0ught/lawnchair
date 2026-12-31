@@ -84,7 +84,13 @@ class BlurWallpaperProvider(val context: Context) {
         updateAsync()
     }
 
-    private fun getEnabledStatus() = mWallpaperManager.wallpaperInfo == null && prefs.enableBlur
+    private fun getEnabledStatus(): Boolean {
+        // No wallpaper service on this ROM (photo-frame build): WallpaperManager calls throw.
+        if (!Utilities.hasWallpaperService()) {
+            return false
+        }
+        return mWallpaperManager.wallpaperInfo == null && prefs.enableBlur
+    }
 
     private fun updateWallpaper() {
         if (applyTask != null) {

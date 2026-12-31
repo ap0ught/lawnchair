@@ -49,6 +49,7 @@ import android.os.Handler;
 import android.os.Message;
 import android.os.PowerManager;
 import android.os.Process;
+import android.os.ServiceManager;
 import android.os.TransactionTooLargeException;
 import android.os.UserHandle;
 import android.support.annotation.NonNull;
@@ -526,6 +527,14 @@ public final class Utilities {
      */
     public static int boundToRange(int value, int lowerBound, int upperBound) {
         return Math.max(lowerBound, Math.min(value, upperBound));
+    }
+
+    /**
+     * Some stripped ROMs (e.g. photo-frame devices with SystemUI disabled) do not run the
+     * wallpaper service; any WallpaperManager call there throws DeadSystemException.
+     */
+    public static boolean hasWallpaperService() {
+        return ServiceManager.getService(Context.WALLPAPER_SERVICE) != null;
     }
 
     /**

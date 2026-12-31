@@ -1362,6 +1362,9 @@ public class Workspace extends PagedView<WorkspacePageIndicator>
     }
 
     protected void setWallpaperDimension() {
+        if (!Utilities.hasWallpaperService()) {
+            return;
+        }
         Utilities.THREAD_POOL_EXECUTOR.execute(new Runnable() {
             @Override
             public void run() {
@@ -1546,6 +1549,9 @@ public class Workspace extends PagedView<WorkspacePageIndicator>
         position[0] += (int) ev.getX(pointerIndex);
         position[1] += (int) ev.getY(pointerIndex);
 
+        if (!Utilities.hasWallpaperService()) {
+            return;
+        }
         mWallpaperManager.sendWallpaperCommand(getWindowToken(),
                 ev.getAction() == MotionEvent.ACTION_UP
                         ? WallpaperManager.COMMAND_TAP : WallpaperManager.COMMAND_SECONDARY_TAP,

@@ -177,6 +177,9 @@ public class HotseatQsbWidget extends AbstractQsbLayout implements o,
         if (Utilities.getLawnchairPrefs(context).getDockColoredGoogle()) {
             return true;
         }
+        if (!Utilities.hasWallpaperService()) {
+            return false;
+        }
         WallpaperInfo wallpaperInfo = WallpaperManager.getInstance(context).getWallpaperInfo();
         return wallpaperInfo != null && wallpaperInfo.getComponent().flattenToString()
                 .equals(context.getString(R.string.default_live_wallpaper));

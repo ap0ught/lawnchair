@@ -27,6 +27,7 @@ import android.net.Uri;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import ch.deletescape.lawnchair.BlankActivity;
+import com.android.launcher3.Utilities;
 import com.android.launcher3.uioverrides.WallpaperManagerCompat;
 
 // Based on:
@@ -96,7 +97,9 @@ public class FiveSecsProvider extends ContentProvider {
      */
     private void checkCallingPackage() throws SecurityException {
         String callingPkg = getCallingPackage();
-        WallpaperInfo info = WallpaperManager.getInstance(getContext()).getWallpaperInfo();
+        WallpaperInfo info = Utilities.hasWallpaperService()
+                ? WallpaperManager.getInstance(getContext()).getWallpaperInfo()
+                : null;
         if (info != null) {
             if (info.getPackageName().equals(callingPkg)) return;
         }
